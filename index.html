@@ -1,188 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Purchase Department — New Buyer Onboarding</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/white.css" id="theme">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
-  <style>
-    :root { --accent: #1F4E78; }
-    .reveal { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
-    .reveal h1, .reveal h2, .reveal h3 { color: var(--accent); text-transform: none; letter-spacing: 0; }
-    .reveal h1 { font-size: 2.0em; }
-    .reveal h2 { font-size: 1.4em; }
-    .reveal section { text-align: left; }
-    .reveal .title-slide { text-align: center; }
-    .reveal blockquote { background: #eef3f8; border-left: 4px solid var(--accent); width: 100%; font-size: 0.85em; box-shadow: none; }
-    .reveal ul { display: block; }
-    .reveal strong { color: #143a5c; }
-    .reveal pre code { font-size: 0.78em; line-height: 1.3; }
-    .reveal .slide-number { background: var(--accent); }
-    .reveal section img { border: none; box-shadow: none; }
-    .footer { position: fixed; bottom: 8px; left: 14px; font-size: 12px; color: #8aa; z-index: 30; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eminia — Buyer Onboarding</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+  :root{--accent:#7B2EBF;--accent2:#773DBD;--deep:#2D134D;--muted:#6b6b72;--line:rgba(45,19,77,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Roboto,Arial,sans-serif;
+    background:radial-gradient(900px 600px at 50% -5%,#F1E6FF 0%,#F9F4FF 45%,#ffffff 100%);
+    color:#181819;min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:6vh 5vw;overflow-x:hidden;
+  }
+  .logo{height:clamp(50px,7vw,76px);margin-bottom:1.4rem;animation:fadeDown .8s ease both}
+  .kicker{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.6rem;animation:fadeDown .8s .1s ease both}
+  h1{font-size:clamp(2rem,4.6vw,3.4rem);font-weight:900;letter-spacing:-.02em;text-align:center;color:var(--deep);animation:fadeDown .8s .2s ease both}
+  .lead{margin-top:.9rem;color:var(--muted);font-size:1.1rem;text-align:center;max-width:46ch;line-height:1.5;animation:fadeDown .8s .3s ease both}
+
+  .ring{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(1rem,3vw,2.4rem);margin-top:3.4rem;max-width:1100px}
+  .node{
+    width:clamp(150px,15vw,190px);text-decoration:none;color:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:1rem;
+    opacity:0;transform:scale(.4);
+    animation:pop .6s cubic-bezier(.22,1.3,.4,1) forwards;
+  }
+  .node:nth-child(1){animation-delay:.45s}
+  .node:nth-child(2){animation-delay:.58s}
+  .node:nth-child(3){animation-delay:.71s}
+  .node:nth-child(4){animation-delay:.84s}
+  .node:nth-child(5){animation-delay:.97s}
+
+  .circle{
+    position:relative;width:clamp(150px,15vw,190px);height:clamp(150px,15vw,190px);
+    border-radius:50%;background:#fff;border:1px solid var(--line);
+    display:grid;place-items:center;
+    box-shadow:0 10px 30px rgba(45,19,77,.08);
+    transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,background .35s;
+    animation:float 6s ease-in-out infinite;
+  }
+  .node:nth-child(2) .circle{animation-delay:-1.2s}
+  .node:nth-child(3) .circle{animation-delay:-2.4s}
+  .node:nth-child(4) .circle{animation-delay:-3.6s}
+  .node:nth-child(5) .circle{animation-delay:-4.8s}
+  .circle::before{
+    content:"";position:absolute;inset:-6px;border-radius:50%;
+    border:2px solid var(--accent);opacity:0;transform:scale(.85);
+    transition:opacity .35s,transform .35s;
+  }
+  .num{font-size:clamp(2.6rem,5vw,3.6rem);font-weight:900;color:var(--accent);line-height:1;transition:color .35s}
+  .cap{text-align:center}
+  .cap .t{font-size:1.05rem;font-weight:700;color:var(--deep);display:block}
+  .cap .d{font-size:.82rem;color:var(--muted);line-height:1.35;margin-top:.25rem;display:block}
+
+  .node:hover .circle{
+    transform:scale(1.09) translateY(-4px);
+    background:linear-gradient(150deg,var(--accent2),var(--deep));
+    box-shadow:0 18px 44px rgba(123,46,191,.35);
+    animation-play-state:paused;
+  }
+  .node:hover .num{color:#fff}
+  .node:hover .circle::before{opacity:1;transform:scale(1);animation:pulse 1.4s ease-out infinite}
+  .node:focus-visible .circle{outline:3px solid var(--accent);outline-offset:4px}
+
+  .foot{margin-top:3rem;color:var(--muted);font-size:.85rem;letter-spacing:.05em;animation:fadeDown .8s 1.1s ease both}
+
+  @keyframes fadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+  @keyframes pop{to{opacity:1;transform:scale(1)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}.node{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="reveal">
-    <div class="slides">
+  <img class="logo" src="logo-eminia.svg" alt="Eminia">
+  <div class="kicker">Purchase Department</div>
+  <h1>New Buyer Onboarding</h1>
+  <p class="lead">Five short presentations. Click a circle to start — each one flows straight into the next.</p>
 
-      <section class="title-slide">
-        <h1>Eminia / Grafit</h1>
-        <h3>Purchase Department — New Buyer Onboarding</h3>
-        <p><em>What we do, how the business makes money, and what your day looks like.</em></p>
-      </section>
+  <nav class="ring">
+    <a class="node" href="01 - About Eminia.html"><span class="circle"><span class="num">01</span></span><span class="cap"><span class="t">About Eminia</span><span class="d">What business we're in</span></span></a>
+    <a class="node" href="02 - Our Market.html"><span class="circle"><span class="num">02</span></span><span class="cap"><span class="t">Our Market</span><span class="d">Who we buy from &amp; sell to</span></span></a>
+    <a class="node" href="03 - How Deals Work.html"><span class="circle"><span class="num">03</span></span><span class="cap"><span class="t">How Deals Work</span><span class="d">Funnel · terms · Lot vs Selection</span></span></a>
+    <a class="node" href="04 - Your Day as a Buyer.html"><span class="circle"><span class="num">04</span></span><span class="cap"><span class="t">Your Day</span><span class="d">Rhythm · tools · territory</span></span></a>
+    <a class="node" href="05 - Getting Started.html"><span class="circle"><span class="num">05</span></span><span class="cap"><span class="t">Getting Started</span><span class="d">What good looks like</span></span></a>
+  </nav>
 
-      <section>
-        <h2>Who we are</h2>
-        <ul>
-          <li><strong>Eminia</strong> — the operating company, based in <strong>Germany</strong>.</li>
-          <li><strong>Grafit</strong> — the Moldovan company you are legally employed by.</li>
-          <li>We work <strong>on behalf of Eminia</strong>. Some staff also work physically in Germany (warehouse, admin).</li>
-          <li>One real business, split across two countries.</li>
-        </ul>
-        <blockquote>Short version: you sit in Moldova, but you work for a German car-parts company.</blockquote>
-      </section>
-
-      <section>
-        <h2>What business are we in?</h2>
-        <p>We trade <strong>Original Equipment (OE) car parts</strong> — genuine manufacturer parts (Peugeot, Renault, Hyundai, Opel, BMW, VW, etc.).</p>
-        <p>But we don't buy fresh stock. We buy <strong>obsolete / deadstock</strong>:</p>
-        <ul>
-          <li>Discontinued parts</li>
-          <li>Overstock</li>
-          <li>Slow-moving inventory nobody at the dealer wants anymore</li>
-        </ul>
-        <p><strong>Why it works:</strong> dealers want this stock gone. We buy it cheap, ship it to our German warehouse, and it gets resold. The margin comes from buying dead inventory at a low price.</p>
-      </section>
-
-      <section>
-        <h2>Who we buy from</h2>
-        <ul>
-          <li><strong>Suppliers = European car dealerships.</strong></li>
-          <li>Brand-affiliated dealers across <strong>32 territories</strong> (Nordic countries, Western Europe, more).</li>
-          <li>They are sitting on shelves of OE parts that aren't selling.</li>
-          <li>Our job is to reach them, get their stock lists, and turn those lists into purchases.</li>
-        </ul>
-        <blockquote>You will spend your time talking to dealership parts managers across Europe.</blockquote>
-      </section>
-
-      <section>
-        <h2>Who we sell to</h2>
-        <ul>
-          <li><strong>Not your problem.</strong> 🙂</li>
-          <li>The Purchase department is <strong>supply-side only</strong>.</li>
-          <li>Downstream resale is handled by another team.</li>
-          <li>Your entire mandate: <strong>buy good deadstock at a good price.</strong></li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>The funnel (how a deal flows)</h2>
-        <pre><code class="hljs plaintext" data-trim>Calls + Cold emails
-   &rarr; Ask the dealer for their stock list
-       &rarr; List received          &larr; this is our raw material
-           &rarr; We evaluate + negotiate
-               &rarr; PO (Purchase Order) agreed
-                   &rarr; Goods shipped to Germany
-                       &rarr; Warehouse check-in
-                           &rarr; Counts toward our numbers</code></pre>
-        <p>Not every list becomes a deal. Roughly <strong>1 in 6 lists turns into a purchase.</strong> Volume and persistence matter.</p>
-      </section>
-
-      <section>
-        <h2>Key terms you'll hear</h2>
-        <ul>
-          <li><strong>Lead</strong> — a dealer's stock list we are evaluating / negotiating. No purchase yet.</li>
-          <li><strong>PO (Purchase Order)</strong> — the deal is agreed. Now it's order management: shipping, paperwork, arrival.</li>
-          <li><strong>Promised List</strong> — dealer said they'd send a list but hasn't yet. Dormant pipeline worth chasing.</li>
-          <li><strong>Commissioned volume</strong> — a PO "counts" only when the goods <strong>arrive at the warehouse</strong>, not when you sign it.</li>
-        </ul>
-        <blockquote>A signed deal that doesn't arrive in time doesn't count yet. Logistics matter.</blockquote>
-      </section>
-
-      <section>
-        <h2>Two ways to buy a list</h2>
-        <p>When a dealer sends a list, we don't always want all of it.</p>
-        <ul>
-          <li><strong>Lot</strong> — buy the <strong>whole list</strong> at one price. Clears the dealer's full stock.</li>
-          <li><strong>Selection</strong> — buy <strong>only the parts we want.</strong> Used when the whole-list deal doesn't make sense.</li>
-        </ul>
-        <p>The system tells us what each part is worth to us, so we know which path to take. (You'll learn the detail later — for now just know both paths exist.)</p>
-      </section>
-
-      <section>
-        <h2>Your daily rhythm</h2>
-        <p>A buyer's day is mostly:</p>
-        <ul>
-          <li><strong>Calls</strong> — reaching dealers, asking for lists, following up.</li>
-          <li><strong>Emails</strong> — outreach + negotiation in writing.</li>
-          <li><strong>List review</strong> — evaluating stock lists that come in.</li>
-          <li><strong>Negotiation</strong> — agreeing a price on the lists worth buying.</li>
-          <li><strong>Order follow-up</strong> — making sure agreed POs actually ship and arrive.</li>
-        </ul>
-        <blockquote>The cheapest wins come from <strong>persistence</strong>: following up on lists people promised but never sent.</blockquote>
-      </section>
-
-      <section>
-        <h2>Tools we use</h2>
-        <ul>
-          <li><strong>Eminia CRM</strong> (<code>office.eminiasystem.com</code>) — the main system. Companies, leads, POs, scheduling.</li>
-          <li><strong>Email + phone</strong> — your primary outreach channels.</li>
-          <li><strong>Excel / Google Sheets</strong> — list processing.</li>
-          <li>(You'll get logins and a walk-through of each.)</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>How "territory" works</h2>
-        <ul>
-          <li>Buyers schedule companies onto themselves in the CRM.</li>
-          <li>While a company is scheduled to you, it's <strong>yours to work</strong> — protected.</li>
-          <li>Keep your pipeline active. A company you ignore for too long can be reassigned.</li>
-        </ul>
-        <blockquote>Rule of thumb: stay in touch with your dealers. Activity keeps your book yours.</blockquote>
-      </section>
-
-      <section>
-        <h2>What good looks like</h2>
-        <ul>
-          <li><strong>Reach a lot of dealers</strong> — every contact is a chance at a list.</li>
-          <li><strong>Chase the lists</strong> — most money is lost by not following up.</li>
-          <li><strong>Buy at a fair price</strong> — cheap deadstock is the whole point.</li>
-          <li><strong>Make sure it arrives</strong> — a deal isn't done until the goods land in Germany.</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>First week</h2>
-        <ul>
-          <li>Shadow calls + read real leads.</li>
-          <li>Learn the CRM: companies &rarr; leads &rarr; POs.</li>
-          <li>Get your logins and territory.</li>
-          <li>Ask questions. Everyone here started where you are.</li>
-        </ul>
-        <h3 style="margin-top:0.6em;">Welcome aboard.</h3>
-      </section>
-
-    </div>
-  </div>
-  <div class="footer">Eminia / Grafit — Purchase Department</div>
-
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
-  <script>
-    Reveal.initialize({
-      hash: true,
-      slideNumber: 'c/t',
-      transition: 'slide',
-      controls: true,
-      progress: true,
-      center: false,
-      plugins: [ RevealHighlight, RevealNotes ]
-    });
-  </script>
+  <div class="foot">Welcome to the team.</div>
+  <script src="cat.js"></script>
 </body>
 </html>

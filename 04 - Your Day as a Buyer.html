@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 4 — Your Day as a Buyer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+  :root{--accent:#7B2EBF;--accent2:#773DBD;--deep:#2D134D;--accent-soft:#F4ECFC;--ink:#181819;--muted:#6b6b72;--bg:#fff;--tint:#F9F4FF;--card:#FAF7FE;--line:rgba(45,19,77,.12)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+  .deck{position:fixed;inset:0}
+  .slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:9vh 10vw;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+  .slide.active{opacity:1;visibility:visible;transform:none}
+  .slide.title{background:var(--tint)}
+  .kicker{display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:1.1rem}
+  h1{font-size:clamp(2.2rem,5.5vw,4rem);line-height:1.05;font-weight:900;letter-spacing:-.02em;color:var(--deep)}
+  h2{font-size:clamp(1.7rem,3.8vw,2.8rem);line-height:1.1;font-weight:900;letter-spacing:-.01em;margin-bottom:1.6rem;color:var(--deep)}
+  .sub{margin-top:1.4rem;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:46ch;line-height:1.5}
+  ul{list-style:none;display:flex;flex-direction:column;gap:.9rem;margin-top:.5rem}
+  li{display:flex;gap:.9rem;align-items:flex-start;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.4;background:var(--card);border:1px solid var(--line);padding:.9rem 1.1rem;border-radius:14px}
+  li b{color:var(--deep)}
+  .dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--accent);margin-top:.5rem}
+  .ico{flex:none;font-size:1.3rem;margin-top:.05rem}
+  .note{margin-top:1.6rem;padding:1.1rem 1.3rem;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 12px 12px 0;font-size:1.05rem;color:var(--deep);max-width:60ch}
+  .cta{display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:.85rem 1.5rem;border-radius:999px;font-size:1.05rem;transition:.2s;width:max-content;box-shadow:0 6px 18px rgba(123,46,191,.25)}
+  .cta:hover{background:var(--deep);transform:translateX(4px)}
+  .logo-corner{position:fixed;top:22px;left:26px;height:26px;z-index:10}
+  .logo-big{height:clamp(70px,11vw,120px);margin-bottom:2rem}
+  .bar{position:fixed;top:0;left:0;height:4px;background:var(--accent);transition:width .4s ease;z-index:11}
+  .counter{position:fixed;bottom:22px;right:26px;font-size:.85rem;color:var(--muted);z-index:10;letter-spacing:.05em}
+  .tag{position:fixed;bottom:22px;left:26px;font-size:.8rem;color:var(--muted);z-index:10;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10}
+  .nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--deep);cursor:pointer;font-size:1rem;display:grid;place-items:center;transition:.2s}
+  .nav button:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .hint{position:fixed;top:18px;right:26px;font-size:.75rem;color:var(--muted);opacity:.7;z-index:10}
+  .clickzone{position:fixed;top:0;width:18vw;height:100%;z-index:5;cursor:pointer}
+  .clickzone.left{left:0}.clickzone.right{right:0}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<img class="logo-corner" src="logo-eminia.svg" alt="Eminia">
+<div class="hint">← → to navigate</div>
+<div class="tag">Onboarding</div>
+<div class="counter"><span id="cur">1</span> / <span id="tot">4</span></div>
+<div class="clickzone left" onclick="prev()"></div>
+<div class="clickzone right" onclick="next()"></div>
+
+<div class="deck">
+
+  <section class="slide title active">
+    <img class="logo-big" src="logo-eminia.svg" alt="Eminia">
+    <span class="kicker">Part 4 of 5</span>
+    <h1>Your Day as a Buyer</h1>
+    <p class="sub">What you'll actually be doing, with what tools.</p>
+  </section>
+
+  <section class="slide">
+    <span class="kicker">Daily rhythm</span>
+    <h2>A buyer's day</h2>
+    <ul>
+      <li><span class="ico">📞</span><span><b>Calls</b> — reaching dealers, asking for lists, following up.</span></li>
+      <li><span class="ico">✉️</span><span><b>Emails</b> — outreach + negotiation in writing.</span></li>
+      <li><span class="ico">📋</span><span><b>List review</b> — evaluating stock lists that come in.</span></li>
+      <li><span class="ico">🤝</span><span><b>Negotiation</b> — agreeing a price on the lists worth buying.</span></li>
+      <li><span class="ico">📦</span><span><b>Order follow-up</b> — making sure agreed POs ship and arrive.</span></li>
+    </ul>
+    <div class="note">The cheapest wins come from persistence: following up on lists people promised but never sent.</div>
+  </section>
+
+  <section class="slide">
+    <span class="kicker">Tools</span>
+    <h2>What we work in</h2>
+    <ul>
+      <li><span class="dot"></span><span><b>Eminia CRM</b> (office.eminiasystem.com) — the main system: companies, leads, POs, scheduling.</span></li>
+      <li><span class="dot"></span><span><b>Email + phone</b> — your primary outreach channels.</span></li>
+      <li><span class="dot"></span><span><b>Excel / Google Sheets</b> — list processing.</span></li>
+    </ul>
+    <div class="note">You'll get logins and a walk-through of each one.</div>
+  </section>
+
+  <section class="slide">
+    <span class="kicker">Territory</span>
+    <h2>How "your" companies work</h2>
+    <ul>
+      <li><span class="dot"></span><span>Buyers <b>schedule companies onto themselves</b> in the CRM.</span></li>
+      <li><span class="dot"></span><span>While scheduled to you, a company is <b>yours to work</b> — protected.</span></li>
+      <li><span class="dot"></span><span>Keep your pipeline active. A company ignored too long can be reassigned.</span></li>
+    </ul>
+    <div class="note">Rule of thumb: stay in touch with your dealers. Activity keeps your book yours.</div>
+    <a class="cta" href="05 - Getting Started.html">Continue to Part 5 — Getting Started →</a>
+  </section>
+
+</div>
+
+<div class="nav"><button onclick="location.href='index.html'" title="Back to overview">⌂</button><button onclick="prev()">‹</button><button onclick="next()">›</button></div>
+<script>
+  const NEXT_URL="05 - Getting Started.html";
+  const slides=[...document.querySelectorAll('.slide')];let i=0;const tot=slides.length;
+  document.getElementById('tot').textContent=tot;
+  function show(n){i=Math.max(0,Math.min(tot-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));document.getElementById('cur').textContent=i+1;document.getElementById('bar').style.width=((i+1)/tot*100)+'%';}
+  function next(){if(i<tot-1){show(i+1)}else if(NEXT_URL){location.href=NEXT_URL}}
+  function prev(){show(i-1)}
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')next();if(e.key==='ArrowLeft'||e.key==='PageUp')prev();if(e.key==='Home')show(0);if(e.key==='End')show(tot-1);});
+  show(0);
+</script>
+<script src="cat.js"></script>
+</body>
+</html>
